@@ -1,0 +1,22 @@
+cd ~/cosc330-project/part2
+make
+
+sudo cp myshell.service /etc/systemd/system/myshell.service
+sudo systemctl daemon-reload
+
+
+sudo systemctl enable myshell.service
+sudo systemctl start myshell.service
+
+
+sudo systemctl status myshell.service
+journalctl -u myshell.service -n 30 --no-pager
+
+
+sed -i 's/fib_n = 25/fib_n = 50/' service_config.lua
+sudo systemctl restart myshell.service
+journalctl -u myshell.service -n 15 --no-pager
+
+
+sudo systemctl stop myshell.service
+sudo systemctl disable myshell.service
