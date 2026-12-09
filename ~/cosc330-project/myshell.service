@@ -1,0 +1,17 @@
+[Unit]
+Description=COSC 330 C/Lua/Neo4j Background Systems Service
+After=network.target
+
+[Service]
+Type=simple
+User=ubuntu
+WorkingDirectory=/home/ubuntu/cosc330-project/part2
+ExecStart=/home/ubuntu/cosc330-project/part2/service_daemon
+Environment="NEO4J_URI=bolt://localhost:7687"
+Environment="NEO4J_USER=neo4j"
+Environment="NEO4J_PASSWORD=password123"
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
