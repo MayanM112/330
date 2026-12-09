@@ -1,0 +1,15 @@
+CC = gcc
+CFLAGS = -Wall -Wextra -O2
+LUA_CFLAGS = $(shell pkg-config --cflags lua5.4 2>/dev/null || echo "-I/usr/include/lua5.4")
+LUA_LIBS = $(shell pkg-config --libs lua5.4 2>/dev/null || echo "-llua5.4 -lm")
+
+all: libmylib.so service_daemon
+
+libmylib.so: mylib.c mylib.h
+	$(CC) $(CFLAGS) -fPIC -shared mylib.c -o libmylib.so
+
+service_daemon: service_daemon.c libmylib.so
+	$(CC) $(CFLAGS) $(LUA_CFLAGS) service_daemon.c -o service_daemon -L. -lmylib $(LUA_LIBS) -Wl,-rpath,'$$ORIGIN'
+
+clean:
+	rm -f *.so service_daemon
